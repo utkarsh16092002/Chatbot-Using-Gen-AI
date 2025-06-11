@@ -4,7 +4,7 @@ from langchain.llms import OpenAI
 
 import streamlit as st
 
-os.environ["OPENAI_API_KEY"]="sk"#your API Key 
+os.environ["OPENAI_API_KEY"]="sk"# Enter your API Key 
 
 st.title("Langcahin Demo with OPEN AI")
 input_text=st.text_input("sreach the  topi is used")
