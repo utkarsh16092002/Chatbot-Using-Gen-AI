@@ -1,15 +1,16 @@
 import os
-from langchain.llms import OpenAI
-
-
 import streamlit as st
+from langchain_openai import ChatOpenAI
 
-os.environ["OPENAI_API_KEY"]="sk"# Enter your API Key 
+# Set your actual OpenAI API key (or set it in your environment variables)
+os.environ["OPENAI_API_KEY"] = "your-actual-api-key-here"
 
-st.title("Langcahin Demo with OPEN AI")
-input_text=st.text_input("sreach the  topi is used")
+st.title("LangChain Demo with OpenAI")
+input_text = st.text_input("Enter your prompt:")
 
-llm= OpenAI(openai_api_key =os.environ["OPENAI_API_KEY"],temperature=0.8)
+# Initialize modern chat model
+llm = ChatOpenAI(temperature=0.8, model="gpt-4o-mini")
 
 if input_text:
-    st.write(llm(input_text))
+    response = llm.invoke(input_text)
+    st.write(response.content)
